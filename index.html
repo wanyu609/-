@@ -47,13 +47,20 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
-        }
+        }.safe-nav {
+padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
+padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+}
+.safe-keypad {
+padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800 antialiased min-h-screen pb-10">
 
     <!-- 頂部導覽列 -->
-    <nav class="bg-indigo-600 text-white p-4 shadow-md sticky top-0 z-40">
+   <nav class="bg-indigo-600 text-white pb-3.5 safe-nav shadow-md sticky top-0 z-40">
         <div class="max-w-5xl mx-auto flex justify-between items-center gap-2">
             <h1 class="text-lg sm:text-xl font-bold flex items-center gap-2 whitespace-nowrap">
                 <img id="navbar-logo" src="" class="w-8 h-8 rounded-xl object-cover border border-white/40 shadow-sm" alt="記記帳">
